@@ -95,12 +95,12 @@ a sideloading key, not a Play key.
 
 The stotra itself is public domain. The recording — Swami Omkarananda (Vedapuri),
 1:58, from [archive.org](https://archive.org/details/sri-shiva-panchakshara-stotram) —
-carries no licence, so it is **not committed here**. Fetch it when you build:
+carries no licence, and it **is committed here on purpose**: without the audio the
+listen-along reader has no point, and an unlicensed upload can vanish at any time.
 
-```bash
-./scripts/fetch_audio.sh     # downloads, checks the md5, drops it in assets/audio/
-```
+That makes the file public, so treat this repository as a personal archive rather than a
+distributable product. Check with the rights holder before you distribute a build that
+contains the recording.
 
-Without it the app is a complete reader: text, meanings, counter, all fine, and the
-player simply does not appear. Check with the rights holder before you distribute a
-build that contains the recording.
+`scripts/fetch_audio.sh` re-downloads the same file and checks its MD5, for a checkout
+that is missing it or to confirm it is the same master.

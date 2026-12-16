@@ -10,6 +10,5 @@
 .cxx
 local.properties
 
-# The recording is not committed: it is a third-party recording with no licence
-# attached. Fetch it with scripts/fetch_audio.sh if you have the right to use it.
-/app/src/main/assets/audio/*.mp3
+# The recording IS committed, on purpose: if the archive.org copy disappears the app
+# would lose its audio for good. See the rights note in the README.

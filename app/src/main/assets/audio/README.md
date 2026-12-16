@@ -1,16 +1,18 @@
 # audio/
 
-`stotram_odia.json` points at `shiva_panchakshara.mp3`: the chanting of the Shiva
-Panchakshara Stotram by Swami Omkarananda (Vedapuri), 1:58, from
-[archive.org](https://archive.org/details/sri-shiva-panchakshara-stotram).
+`stotram_odia.json` points at `shiva_panchakshara.mp3` — the Shiva Panchakshara Stotram
+chanted by Swami Omkarananda (Vedapuri), 1:58, 5.6 MB.
 
-The app works without it — it becomes a complete reader and hides the player — but
-the recording is what makes the sync feature usable.
+**The file is committed here on purpose.** Without the recording the app is only a
+reader; with it, the verses light up as they are chanted. The archive.org copy it came
+from is a user upload with no licence attached, so it could disappear — keeping the file
+in the repository is what makes the app survive that.
 
-**Sync:** this chant pauses after every *pada*, not after every verse, and it is
-monotone throughout, so verse boundaries cannot be recovered from the audio and no
-published timing sheet exists for it. The app therefore ships with an **align mode**:
-play the recording, tap each verse once as it begins, and the timings are stored. See
-the README for details.
+The consequence: this repository now contains a third-party recording, so it is a
+personal archive rather than a distributable product. Check with the rights holder before
+distributing a build that contains it.
 
-Check the rights before redistributing a build that contains this file.
+`scripts/fetch_audio.sh` re-downloads the same file and checks its MD5.
+
+**Sync:** the timings in `stotram_odia.json` were measured from this exact file (see the
+README), so if you replace the recording they no longer apply.

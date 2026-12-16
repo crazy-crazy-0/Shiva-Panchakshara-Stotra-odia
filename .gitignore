@@ -1,0 +1,15 @@
+*.iml
+.gradle/
+/local.properties
+/.idea/
+.DS_Store
+/build
+/app/build
+/captures
+.externalNativeBuild
+.cxx
+local.properties
+
+# The recording is not committed: it is a third-party recording with no licence
+# attached. Fetch it with scripts/fetch_audio.sh if you have the right to use it.
+/app/src/main/assets/audio/*.mp3

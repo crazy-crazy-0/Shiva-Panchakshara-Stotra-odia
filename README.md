@@ -76,6 +76,20 @@ The reader's align mode is still there, but only as a correction: marking a vers
 overrides the measured timing for that verse and keeps its line offset. ମେଳାଉଣି ଲିଭାନ୍ତୁ
 drops back to the measured timings.
 
+## Dependencies — the app fetches nothing
+
+At runtime this app has **no external dependencies at all**: no INTERNET permission, no
+HTTP client, no WebView, no first-run download. The text, the meanings and the recording
+all live inside the APK, so the app behaves exactly as it does today even if every URL in
+this README stops resolving — including the archive.org page the recording came from.
+
+Building is a different thing, and unavoidably so: Gradle downloads the Android Gradle
+plugin, Kotlin and the Compose/AndroidX libraries from Google Maven and Maven Central on
+the first build, and the wrapper downloads Gradle itself. Those are the tools that
+*produce* the APK, not something the APK needs to run. After one successful build the
+toolchain sits in your Gradle cache, and `./gradlew --offline :app:assembleDebug` builds
+with no network at all.
+
 ## Stack
 
 Same as the chalisa app: AGP 9.5.3 (built-in Kotlin), Gradle 9.9.4, Kotlin 2.5.0,
@@ -102,5 +116,5 @@ That makes the file public, so treat this repository as a personal archive rathe
 distributable product. Check with the rights holder before you distribute a build that
 contains the recording.
 
-`scripts/fetch_audio.sh` re-downloads the same file and checks its MD5, for a checkout
-that is missing it or to confirm it is the same master.
+Nothing is downloaded to get it: no build step, no first run, no script. The APK ships
+with the recording inside.

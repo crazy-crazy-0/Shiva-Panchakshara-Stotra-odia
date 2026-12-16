@@ -8,11 +8,11 @@ reader; with it, the verses light up as they are chanted. The archive.org copy i
 from is a user upload with no licence attached, so it could disappear — keeping the file
 in the repository is what makes the app survive that.
 
+Nothing is downloaded to get it here: no build step, no first run, no script.
+
 The consequence: this repository now contains a third-party recording, so it is a
 personal archive rather than a distributable product. Check with the rights holder before
 distributing a build that contains it.
-
-`scripts/fetch_audio.sh` re-downloads the same file and checks its MD5.
 
 **Sync:** the timings in `stotram_odia.json` were measured from this exact file (see the
 README), so if you replace the recording they no longer apply.

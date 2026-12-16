@@ -90,6 +90,28 @@ the first build, and the wrapper downloads Gradle itself. Those are the tools th
 toolchain sits in your Gradle cache, and `./gradlew --offline :app:assembleDebug` builds
 with no network at all.
 
+## Dependencies are vendored
+
+`libs/m2/` is a complete Maven repository holding every artefact this build resolves —
+807 files, 445 MB, in the standard layout (`<group as path>/<artifactId>/<version>/…`).
+`settings.gradle.kts` puts it first, so the build never needs Google Maven or Maven
+Central. Verified by building with `--offline` and an empty Gradle home:
+
+```bash
+gradle :app:assembleDebug --offline -g /tmp/empty-gradle-home
+```
+
+The two things that could not go in, and why:
+
+| Piece | Size | Why it is not here |
+|---|---|---|
+| Gradle distribution | 129 MB | GitHub refuses any single file over 100 MB, so the wrapper cannot carry it |
+| Android SDK: platform 37.2, build tools | ~1 GB | Google's SDK licence does not permit redistribution |
+
+So a machine that has never built an Android app needs those two, once. Every library
+the app compiles against comes from this repository, and once the SDK and Gradle are
+present the build runs with the network unplugged.
+
 ## Stack
 
 Same as the chalisa app: AGP 9.5.3 (built-in Kotlin), Gradle 9.9.4, Kotlin 2.5.0,
